@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculateur de Ristourne</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        /* Masquer la scrollbar pour une navigation fluide sur mobile */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-full flex flex-col justify-between text-slate-800 antialiased p-3 sm:p-6 md:p-8">
+
+    <main class="max-w-md sm:max-w-lg md:max-w-xl mx-auto w-full space-y-4">
+        
+        <!-- En-tête -->
+        <header class="text-center py-2">
+            <div class="inline-flex items-center justify-center p-2.5 bg-indigo-600 text-white rounded-2xl shadow-lg shadow-indigo-200 mb-2">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                </svg>
+            </div>
+            <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Calculateur de Ristourne</h1>
+            <p class="text-xs sm:text-sm text-slate-500">Promotions, supermarché, réductions & économies toute l'année</p>
+        </header>
+
+        <!-- Carte Principale Calculatrice -->
+        <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100 p-5 sm:p-6 space-y-5">
+            
+            <!-- Champ 1 : Prix initial -->
+            <div>
+                <label for="initialPrice" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                    Prix d'origine du produit (€)
+                </label>
+                <div class="relative rounded-2xl shadow-sm">
+                    <input 
+                        type="number" 
+                        id="initialPrice" 
+                        step="0.01" 
+                        min="0" 
+                        inputmode="decimal" 
+                        placeholder="Ex: 3.99" 
+                        oninput="calculate()"
+                        class="w-full text-2xl font-semibold pl-4 pr-12 py-3 bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                    >
+                    <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-slate-400 font-bold">
+                        €
+                    </div>
+                </div>
+            </div>
+
+            <!-- Champ 2 : Pourcentage de réduction -->
+            <div>
+                <div class="flex justify-between items-center mb-2">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">
+                        Choix de la Ristourne (%)
+                    </label>
+                    <span id="badgePercent" class="hidden text-xs font-bold bg-indigo-100 text-indigo-700 px-2.5 py-1 rounded-full">
+                        -0%
+                    </span>
+                </div>
+
+                <!-- Boutons d'accès rapide complets : 5% à 90% -->
+                <div class="grid grid-cols-5 gap-1.5 sm:gap-2 mb-3">
+                    <button type="button" onclick="setDiscount(5)" class="quick-btn bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-700 font-bold py-2 rounded-xl text-xs sm:text-sm transition-all border border-transparent">5%</button>
+                    <button type="button" onclick="setDiscount(10)" class="quick-btn bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-700 font-bold py-2 rounded-xl text-xs sm:text-sm transition-all border border-transparent">10%</button>
+                    <button type="button" onclick="setDiscount(20)" class="quick-btn bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-700 font-bold py-2 rounded-xl text-xs sm:text-sm transition-all border border-transparent">20%</button>
+                    <button type="button" onclick="setDiscount(30)" class="quick-btn bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-700 font-bold py-2 rounded-xl text-xs sm:text-sm transition-all border border-transparent">30%</button>
+                    <button type="button" onclick="setDiscount(40)" class="quick-btn bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-700 font-bold py-2 rounded-xl text-xs sm:text-sm transition-all border border-transparent">40%</button>
+                    <button type="button" onclick="setDiscount(50)" class="quick-btn bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-700 font-bold py-2 rounded-xl text-xs sm:text-sm transition-all border border-transparent">50%</button>
+                    <button type="button" onclick="setDiscount(60)" class="quick-btn bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-700 font-bold py-2 rounded-xl text-xs sm:text-sm transition-all border border-transparent">60%</button>
+                    <button type="button" onclick="setDiscount(70)" class="quick-btn bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-700 font-bold py-2 rounded-xl text-xs sm:text-sm transition-all border border-transparent">70%</button>
+                    <button type="button" onclick="setDiscount(80)" class="quick-btn bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-700 font-bold py-2 rounded-xl text-xs sm:text-sm transition-all border border-transparent">80%</button>
+                    <button type="button" onclick="setDiscount(90)" class="quick-btn bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-700 font-bold py-2 rounded-xl text-xs sm:text-sm transition-all border border-transparent">90%</button>
+                </div>
+
+                <!-- Input manuel personnalisé -->
+                <div class="relative rounded-2xl shadow-sm">
+                    <input 
+                        type="number" 
+                        id="discountPercent" 
+                        step="1" 
+                        min="0" 
+                        max="100" 
+                        inputmode="numeric" 
+                        placeholder="Ou saisissez un % personnalisé" 
+                        oninput="onCustomDiscountInput()"
+                        class="w-full text-base font-semibold pl-4 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all text-slate-700"
+                    >
+                    <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-slate-400 font-bold">
+                        %
+                    </div>
+                </div>
+            </div>
+
+            <!-- Option Réduction Secondaire / Cumulée -->
+            <div class="border-t border-slate-100 pt-3">
+                <button 
+                    type="button" 
+                    onclick="toggleExtraDiscount()" 
+                    class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1 transition-colors focus:outline-none"
+                >
+                    <span id="extraToggleIcon">+</span>
+                    <span>Ajouter une 2ème ristourne cumulée (ex: -10% carte fidélité)</span>
+                </button>
+
+                <div id="extraDiscountWrapper" class="hidden mt-2">
+                    <div class="relative rounded-2xl shadow-sm">
+                        <input 
+                            type="number" 
+                            id="extraDiscountPercent" 
+                            step="1" 
+                            min="0" 
+                            max="100" 
+                            inputmode="numeric" 
+                            placeholder="Deuxième remise (%)" 
+                            oninput="calculate()"
+                            class="w-full text-sm font-semibold pl-4 pr-10 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                        >
+                        <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-slate-400 font-bold text-xs">
+                            %
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Résultats des Calculs -->
+            <div class="bg-indigo-900 rounded-2xl p-4 text-white shadow-inner space-y-3">
+                
+                <!-- Ligne 1 : Prix à payer en caisse -->
+                <div class="flex justify-between items-baseline border-b border-indigo-800/80 pb-3">
+                    <div>
+                        <p class="text-xs uppercase tracking-wider text-indigo-300 font-bold">Prix à payer en Caisse</p>
+                        <p class="text-xs text-indigo-300">Montant net final</p>
+                    </div>
+                    <div class="text-right">
+                        <span id="finalPrice" class="text-3xl font-extrabold tracking-tight text-emerald-400">0,00</span>
+                        <span class="text-xl font-bold text-emerald-400"> €</span>
+                    </div>
+                </div>
+
+                <!-- Ligne 2 : Montant économisé en Euros -->
+                <div class="flex justify-between items-center pt-1">
+                    <div class="flex items-center gap-1.5">
+                        <span class="bg-emerald-500/20 text-emerald-300 p-1 rounded-lg">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </span>
+                        <span class="text-xs font-semibold text-indigo-200">Remise économisée :</span>
+                    </div>
+                    <div class="text-right font-bold text-emerald-300 text-lg">
+                        <span id="savedAmount">-0,00</span> €
+                    </div>
+                </div>
+            </div>
+
+            <!-- Boutons d'action -->
+            <div class="flex gap-2">
+                <button 
+                    type="button" 
+                    onclick="addToCart()" 
+                    class="flex-1 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold py-3 px-4 rounded-xl text-sm transition-all shadow-md shadow-indigo-200 flex items-center justify-center gap-2"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                    </svg>
+                    Ajouter au panier
+                </button>
+                <button 
+                    type="button" 
+                    onclick="resetCalculator()" 
+                    class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold p-3 rounded-xl text-sm transition-all"
+                    title="Réinitialiser"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Section Historique / Panier -->
+        <div id="cartSection" class="hidden bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100 p-5 space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                    </svg>
+                    <h2 class="text-base font-bold text-slate-800">Mon Panier d'Achats</h2>
+                    <span id="cartCountBadge" class="bg-indigo-100 text-indigo-700 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                </div>
+                <button onclick="clearCart()" class="text-xs font-semibold text-rose-500 hover:text-rose-700 flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                    </svg>
+                    Vider le panier
+                </button>
+            </div>
+
+            <!-- Liste des articles structurée & ultra claire -->
+            <div id="cartList" class="space-y-3 max-h-64 overflow-y-auto pr-1 no-scrollbar">
+                <!-- Les articles enregistrés apparaîtront ici -->
+            </div>
+
+            <!-- Total Panier & Bilan Économies -->
+            <div class="bg-slate-900 rounded-2xl p-4 text-white space-y-2">
+                <div class="flex justify-between items-center text-xs text-slate-300">
+                    <span>Total Économies du panier :</span>
+                    <span id="cartTotalSaved" class="font-bold text-emerald-400 text-sm">-0,00 €</span>
+                </div>
+                <div class="flex justify-between items-center text-sm font-bold border-t border-slate-800 pt-2">
+                    <span class="text-slate-200">Total à payer en Caisse :</span>
+                    <span id="cartTotal" class="text-xl font-extrabold text-emerald-400">0,00 €</span>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Notification / Toast Message -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-2xl opacity-0 transition-opacity duration-300 pointer-events-none z-50 flex items-center gap-2">
+        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+        </svg>
+        <span id="toastMsg">Article ajouté au panier !</span>
+    </div>
+
+    <script>
+        // État de l'application
+        let activeDiscount = 0;
+        let cart = [];
+
+        // Fonction pour sélectionner un pourcentage rapide
+        function setDiscount(percent) {
+            activeDiscount = percent;
+            document.getElementById('discountPercent').value = percent;
+            updateButtonStyles();
+            calculate();
+        }
+
+        // Gestion de la saisie manuelle dans le champ pourcentage
+        function onCustomDiscountInput() {
+            const val = parseFloat(document.getElementById('discountPercent').value);
+            activeDiscount = isNaN(val) ? 0 : val;
+            updateButtonStyles();
+            calculate();
+        }
+
+        // Met à jour les styles visuels des boutons
+        function updateButtonStyles() {
+            const buttons = document.querySelectorAll('.quick-btn');
+            buttons.forEach(btn => {
+                const btnVal = parseFloat(btn.textContent);
+                if (btnVal === activeDiscount) {
+                    btn.classList.add('bg-indigo-600', 'text-white', 'shadow-md');
+                    btn.classList.remove('bg-slate-100', 'text-slate-700', 'hover:bg-indigo-50');
+                } else {
+                    btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-md');
+                    btn.classList.add('bg-slate-100', 'text-slate-700', 'hover:bg-indigo-50');
+                }
+            });
+
+            const badge = document.getElementById('badgePercent');
+            if (activeDiscount > 0) {
+                badge.textContent = `-${activeDiscount}%`;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        // Afficher/Masquer le champ de la 2ème remise cumulée
+        function toggleExtraDiscount() {
+            const wrapper = document.getElementById('extraDiscountWrapper');
+            const icon = document.getElementById('extraToggleIcon');
+            if (wrapper.classList.contains('hidden')) {
+                wrapper.classList.remove('hidden');
+                icon.textContent = '–';
+            } else {
+                wrapper.classList.add('hidden');
+                icon.textContent = '+';
+                document.getElementById('extraDiscountPercent').value = '';
+                calculate();
+            }
+        }
+
+        // Calcul principal
+        function calculate() {
+            const initialPrice = parseFloat(document.getElementById('initialPrice').value) || 0;
+            const extraDiscount = parseFloat(document.getElementById('extraDiscountPercent').value) || 0;
+
+            if (initialPrice <= 0) {
+                document.getElementById('finalPrice').textContent = '0,00';
+                document.getElementById('savedAmount').textContent = '-0,00';
+                return;
+            }
+
+            // Première remise
+            let priceAfterFirst = initialPrice - (initialPrice * (activeDiscount / 100));
+
+            // Deuxième remise cumulée
+            let finalPrice = priceAfterFirst - (priceAfterFirst * (extraDiscount / 100));
+            
+            // Économie totale
+            let totalSaved = initialPrice - finalPrice;
+
+            // Protection valeurs négatives
+            if (finalPrice < 0) finalPrice = 0;
+            if (totalSaved > initialPrice) totalSaved = initialPrice;
+
+            // Affichage avec format monétaire propre
+            document.getElementById('finalPrice').textContent = formatNumber(finalPrice);
+            document.getElementById('savedAmount').textContent = '-' + formatNumber(totalSaved);
+        }
+
+        // Formatage des nombres à deux décimales (ex: 3,99)
+        function formatNumber(num) {
+            return num.toFixed(2).replace('.', ',');
+        }
+
+        // Réinitialisation de la calculatrice
+        function resetCalculator() {
+            document.getElementById('initialPrice').value = '';
+            document.getElementById('discountPercent').value = '';
+            document.getElementById('extraDiscountPercent').value = '';
+            document.getElementById('extraDiscountWrapper').classList.add('hidden');
+            document.getElementById('extraToggleIcon').textContent = '+';
+            activeDiscount = 0;
+            updateButtonStyles();
+            calculate();
+        }
+
+        // Ajouter le produit calculé au panier
+        function addToCart() {
+            const initialPrice = parseFloat(document.getElementById('initialPrice').value) || 0;
+            if (initialPrice <= 0) {
+                showToast('Veuillez d\'abord saisir un prix.');
+                return;
+            }
+
+            const extraDiscount = parseFloat(document.getElementById('extraDiscountPercent').value) || 0;
+            const finalPriceText = document.getElementById('finalPrice').textContent.replace(',', '.');
+            const savedText = document.getElementById('savedAmount').textContent.replace('-', '').replace(',', '.');
+
+            const item = {
+                id: Date.now(),
+                initial: initialPrice,
+                final: parseFloat(finalPriceText),
+                saved: parseFloat(savedText),
+                discount: activeDiscount,
+                extraDiscount: extraDiscount
+            };
+
+            cart.push(item);
+            renderCart();
+            showToast('Article ajouté au panier !');
+        }
+
+        // Rendu clair et explicite du panier
+        function renderCart() {
+            const cartSection = document.getElementById('cartSection');
+            const cartList = document.getElementById('cartList');
+            const cartTotal = document.getElementById('cartTotal');
+            const cartTotalSaved = document.getElementById('cartTotalSaved');
+            const cartCountBadge = document.getElementById('cartCountBadge');
+
+            if (cart.length === 0) {
+                cartSection.classList.add('hidden');
+                return;
+            }
+
+            cartSection.classList.remove('hidden');
+            cartCountBadge.textContent = cart.length;
+            cartList.innerHTML = '';
+
+            let totalPay = 0;
+            let totalSaved = 0;
+
+            cart.forEach((item, index) => {
+                totalPay += item.final;
+                totalSaved += item.saved;
+
+                let discountText = `-${item.discount}%`;
+                if (item.extraDiscount > 0) {
+                    discountText += ` + -${item.extraDiscount}%`;
+                }
+
+                const div = document.createElement('div');
+                div.className = "bg-slate-50 border border-slate-200 rounded-2xl p-3 shadow-sm text-xs sm:text-sm relative space-y-1.5";
+                div.innerHTML = `
+                    <div class="flex justify-between items-center border-b border-slate-200/60 pb-1.5">
+                        <div class="flex items-center gap-1.5">
+                            <span class="bg-indigo-600 text-white font-bold text-[10px] px-2 py-0.5 rounded-full">
+                                Article #${index + 1}
+                            </span>
+                            <span class="font-bold text-slate-600 bg-slate-200 px-2 py-0.5 rounded-md text-[11px]">
+                                Promo: ${discountText}
+                            </span>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" class="text-slate-400 hover:text-rose-500 transition-colors p-1" title="Supprimer cet article">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                        <div>
+                            <span class="block text-[10px] font-bold text-slate-400 uppercase">Prix initial</span>
+                            <span class="font-semibold text-slate-500 line-through text-xs">${formatNumber(item.initial)} €</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-[10px] font-bold text-emerald-600 uppercase">Remise économisée</span>
+                            <span class="font-bold text-emerald-600 text-xs">-${formatNumber(item.saved)} €</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-2 border border-slate-100 flex justify-between items-center mt-1">
+                        <span class="font-bold text-slate-700 text-xs">Prix payé en Caisse :</span>
+                        <span class="font-extrabold text-indigo-700 text-base">${formatNumber(item.final)} €</span>
+                    </div>
+                `;
+                cartList.appendChild(div);
+            });
+
+            cartTotal.textContent = formatNumber(totalPay) + ' €';
+            cartTotalSaved.textContent = '-' + formatNumber(totalSaved) + ' €';
+        }
+
+        // Supprimer un élément du panier
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            renderCart();
+        }
+
+        // Vider le panier
+        function clearCart() {
+            cart = [];
+            renderCart();
+        }
+
+        // Affichage d'un toast informatif
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = message;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
